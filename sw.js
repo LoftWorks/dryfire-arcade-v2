@@ -99,8 +99,8 @@ self.addEventListener('push', (e) => {
         body: n.body,
         tag: n.tag,
         renotify: n.tag.startsWith('turn-') || n.tag.startsWith('chat-'),
-        icon: 'icon-192.png?v=sage',
-        badge: 'icon-192.png?v=sage',
+        icon: 'icon-192.png?v=brand',
+        badge: 'icon-192.png?v=brand',
       }),
     ),
   );
