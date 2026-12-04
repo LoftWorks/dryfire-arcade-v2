@@ -1,4 +1,4 @@
-function cs(r){return r&&r.__esModule&&Object.prototype.hasOwnProperty.call(r,"default")?r.default:r}/*! *****************************************************************************
+/*! Dryfire Arcade. © 2026 Little Schooner Studios. All rights reserved. Use only as allowed by the Beta Terms of Use (terms.html). */function cs(r){return r&&r.__esModule&&Object.prototype.hasOwnProperty.call(r,"default")?r.default:r}/*! *****************************************************************************
 Copyright (c) Microsoft Corporation.
 
 Permission to use, copy, modify, and/or distribute this software for any
