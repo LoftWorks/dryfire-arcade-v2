@@ -107,12 +107,18 @@ self.addEventListener('push', (e) => {
 });
 
 // Tapping a notification opens the app (or brings it to the front).
+// The app is told which notification was tapped, so a duel invite opens straight at the line (2026-12-05).
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
+  const tag = e.notification.tag || '';
   e.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((wins) => {
-      for (const w of wins) if ('focus' in w) return w.focus();
-      return self.clients.openWindow('./');
+      for (const w of wins)
+        if ('focus' in w) {
+          w.postMessage({ type: 'notice-tap', tag });
+          return w.focus();
+        }
+      return self.clients.openWindow(tag ? `./?tap=${encodeURIComponent(tag)}` : './');
     }),
   );
 });
